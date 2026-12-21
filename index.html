@@ -241,7 +241,7 @@
   "use strict";
 
   var DEFAULT_LISTS = {
-    workday: ["黄焖鸡米饭","麻辣烫","兰州拉面","沙县小吃","轻食沙拉","盖浇饭","过桥米线","螺蛳粉","汉堡套餐","日式便当","酸辣粉","煲仔饭"],
+    workday: ["麦香面的面","麦香面的饭","乌鸡米线","懒蛋蛋的面","早找的饭","潮来","一笼潮鲜","桃必福牛肉面","煲滋滋煲仔饭"],
     vacation: ["火锅","日料寿司","韩式烤肉","粤式早茶","西餐牛排","川菜","泰国菜","海鲜大餐","炭火烧烤","网红Brunch","私房菜","串串香"]
   };
   var WHEEL_COLORS = ["#FF6B35","#FFD166","#FF8C42","#E85D04","#FFA62B","#F9844A","#FFBA5C","#F77F00"];
@@ -274,7 +274,7 @@
 
   function loadList(type){
     try{
-      var raw = localStorage.getItem("eatwhat_"+type);
+      var raw = localStorage.getItem("eatwhat_v2_"+type);
       if(raw){
         var arr = JSON.parse(raw);
         if(Array.isArray(arr) && arr.length) return arr;
@@ -283,7 +283,7 @@
     return DEFAULT_LISTS[type].slice();
   }
   function saveList(type,list){
-    try{ localStorage.setItem("eatwhat_"+type, JSON.stringify(list)); }catch(e){}
+    try{ localStorage.setItem("eatwhat_v2_"+type, JSON.stringify(list)); }catch(e){}
   }
 
   function go(id){
